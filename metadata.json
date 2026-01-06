@@ -1,0 +1,8 @@
+{
+  "name": "Audio Controls",
+  "description": "Audio controller for your music",
+  "uuid": "audiocontrols@bielgennaro.com",
+  "shell-version": [
+    "49"
+  ]
+}

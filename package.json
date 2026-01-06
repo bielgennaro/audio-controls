@@ -1,0 +1,27 @@
+{
+  "name": "audio-controls",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run build.ts",
+    "build": "bun run build.ts",
+    "reload": "bash -c 'busctl --user call org.gnome.Shell /org/gnome/Shell org.gnome.Shell Eval s \"Meta.restart(\\\"Reloading\\\")\" 2>/dev/null || echo \"⚠️  Reload manual necessário (Wayland?)\"'",
+    "watch": "bun run build.ts && bun run reload",
+    "enable": "gnome-extensions enable audiocontrols@bielgennaro.com",
+    "disable": "gnome-extensions disable audiocontrols@bielgennaro.com",
+    "logs": "journalctl -f -o cat /usr/bin/gnome-shell | grep -i media",
+    "pack": "cd dist && zip -r ../audiocontrols@bielgennaro.com.shell-extension.zip audiocontrols@bielgennaro.com/"
+  },
+  "devDependencies": {
+    "@girs/gjs": "latest",
+    "@girs/gnome-shell": "latest",
+    "@girs/st-15": "latest",
+    "@girs/gio-2.0": "latest",
+    "@girs/glib-2.0": "latest",
+    "@types/bun": "latest",
+    "typescript": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
